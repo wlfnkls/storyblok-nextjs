@@ -19,9 +19,17 @@ function isActivePath(pathname: string, href: string) {
 
 export default function NavPill({ item }: { item: NavItem }) {
   const pathname = usePathname();
+  console.log('----');
   console.log('pathname', pathname);
+  console.log('item.href', item.href);
+  console.log('pathname === item.href', pathname === item.href);
   
-  const isActive = !item.external && isActivePath(pathname, item.href);
+  const isActiveP = isActivePath(pathname, item.href);
+  
+  console.log('isActiveP', isActiveP);
+  console.log('----');
+  
+  const isActive = !item.external && isActiveP;
 
   const className = `flex min-h-11 items-center rounded-full px-4 font-fine text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent-deep dark:focus-visible:ring-accent motion-reduce:transition-none ${
     isActive
